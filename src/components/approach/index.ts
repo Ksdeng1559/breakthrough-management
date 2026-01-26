@@ -1,0 +1,12 @@
+export { default as ApproachHero } from "./ApproachHero";
+export { default as ProblemSection } from "./ProblemSection";
+export { default as BreakthroughModel } from "./BreakthroughModel";
+export { default as ManagementImpact } from "./ManagementImpact";
+export { default as InvestmentProcess } from "./InvestmentProcess";
+export { default as SelectionCriteria } from "./SelectionCriteria";
+export { default as ServicesProvided } from "./ServicesProvided";
+export { default as OperationalExcellence } from "./OperationalExcellence";
+export { default as SystemsInfrastructure } from "./SystemsInfrastructure";
+export { default as CompetitiveAdvantages } from "./CompetitiveAdvantages";
+export { default as InvestmentPhilosophy } from "./InvestmentPhilosophy";
+export { default as ApproachCTA } from "./ApproachCTA";
