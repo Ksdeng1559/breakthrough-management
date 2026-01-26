@@ -6,10 +6,13 @@ import {
   CheckCircle2, 
   Building2, 
   Users, 
-  Calendar,
   ArrowRight,
   FileText,
-  Phone
+  Phone,
+  TrendingUp,
+  Briefcase,
+  Target,
+  BadgeCheck
 } from "lucide-react";
 import {
   Accordion,
@@ -18,14 +21,28 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
-const companySnapshot = [
-  { label: "Legal Structure", value: "Limited Partnership (NJ)" },
-  { label: "Manager", value: "Breakthrough Management, LLC" },
-  { label: "Industry", value: "Venture Capital / Mining Technology" },
-  { label: "Founded", value: "2012" },
+const fundOverview = [
+  { label: "Legal Structure", value: "Limited Partnership (NJ)", icon: Building2 },
+  { label: "Manager", value: "Breakthrough Management, LLC", icon: Briefcase },
+  { label: "Industry", value: "Clean Mining / Venture Capital", icon: Target },
+  { label: "Status", value: "Open for Investment", icon: BadgeCheck },
 ];
 
-const investorCriteria = [
+const recentWins = [
+  { milestone: "Gladstone Toll Mill fully permitted", status: "Completed" },
+  { milestone: "Master Purchase Agreement with Ocean Partners", status: "Completed" },
+  { milestone: "Zero-waste technology EPA validation", status: "Completed" },
+  { milestone: "Commissioning capital raise", status: "In Progress" },
+];
+
+const flowchartSteps = [
+  { step: "Capital", description: "Investor contribution deployed to portfolio" },
+  { step: "Growth", description: "Active management drives value creation" },
+  { step: "Exit", description: "Strategic liquidity events" },
+  { step: "Return", description: "10% annual + equity participation" },
+];
+
+const idealLPProfile = [
   "Accredited investors seeking both financial returns and environmental impact",
   "Long-term oriented investors (5+ year horizon)",
   "Values-aligned partners interested in clean technology",
@@ -100,11 +117,11 @@ const ForInvestors = () => {
         </div>
       </section>
 
-      {/* Company Snapshot */}
+      {/* Fund Overview Grid */}
       <section className="py-16 bg-secondary/30">
         <div className="section-container">
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {companySnapshot.map((item, index) => (
+            {fundOverview.map((item, index) => (
               <motion.div
                 key={item.label}
                 initial={{ opacity: 0, y: 20 }}
@@ -112,6 +129,7 @@ const ForInvestors = () => {
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 className="bg-card rounded-xl p-6 border border-border"
               >
+                <item.icon className="w-8 h-8 text-accent mb-4" />
                 <p className="text-sm text-muted-foreground mb-1">{item.label}</p>
                 <p className="font-serif text-lg font-bold text-foreground">{item.value}</p>
               </motion.div>
@@ -120,11 +138,99 @@ const ForInvestors = () => {
         </div>
       </section>
 
-      {/* Main Content Grid */}
+      {/* Progress Tracker */}
+      <section className="py-20 bg-background">
+        <div className="section-container">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-12"
+          >
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-foreground mb-4">
+              Recent Wins
+            </h2>
+            <p className="text-lg text-muted-foreground">
+              Progress tracker showing key milestones achieved.
+            </p>
+          </motion.div>
+
+          <div className="max-w-3xl mx-auto grid sm:grid-cols-2 gap-4">
+            {recentWins.map((win, index) => (
+              <motion.div
+                key={win.milestone}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                className="flex items-start gap-3 p-4 bg-card rounded-lg border border-border"
+              >
+                <CheckCircle2 className={`w-5 h-5 mt-0.5 shrink-0 ${win.status === 'Completed' ? 'text-forest' : 'text-accent'}`} />
+                <div>
+                  <p className="font-medium text-foreground">{win.milestone}</p>
+                  <p className={`text-sm ${win.status === 'Completed' ? 'text-forest' : 'text-accent'}`}>
+                    {win.status}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Capital Flowchart */}
+      <section className="py-20 bg-secondary/30">
+        <div className="section-container">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-12"
+          >
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-foreground mb-4">
+              Investment Journey
+            </h2>
+          </motion.div>
+
+          <div className="flex flex-col md:flex-row items-center justify-center gap-4 max-w-4xl mx-auto">
+            {flowchartSteps.map((item, index) => (
+              <motion.div
+                key={item.step}
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.15 }}
+                className="flex-1 w-full md:w-auto"
+              >
+                <div className="relative bg-card rounded-xl p-6 border border-border text-center">
+                  <div className="w-12 h-12 mx-auto rounded-full bg-accent flex items-center justify-center mb-4">
+                    <TrendingUp className="w-6 h-6 text-accent-foreground" />
+                  </div>
+                  <h3 className="font-serif text-xl font-bold text-foreground mb-2">
+                    {item.step}
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    {item.description}
+                  </p>
+                </div>
+                {index < flowchartSteps.length - 1 && (
+                  <div className="hidden md:flex items-center justify-center py-2">
+                    <ArrowRight className="w-6 h-6 text-accent rotate-0 md:rotate-0" />
+                  </div>
+                )}
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Ideal LP Profile & Documents */}
       <section className="py-20 bg-background">
         <div className="section-container">
           <div className="grid lg:grid-cols-2 gap-12">
-            {/* Investment Criteria */}
+            {/* Ideal LP Checklist */}
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -136,45 +242,21 @@ const ForInvestors = () => {
                   <Users className="w-5 h-5 text-accent" />
                 </div>
                 <h2 className="font-serif text-2xl font-bold text-foreground">
-                  Who Should Invest
+                  Ideal LP Profile
                 </h2>
               </div>
 
               <ul className="space-y-4">
-                {investorCriteria.map((criteria, index) => (
+                {idealLPProfile.map((criteria, index) => (
                   <li key={index} className="flex items-start gap-3">
                     <CheckCircle2 className="w-5 h-5 text-forest mt-0.5 shrink-0" />
                     <span className="text-muted-foreground">{criteria}</span>
                   </li>
                 ))}
               </ul>
-
-              <div className="mt-8 p-6 bg-primary/5 rounded-xl border border-primary/10">
-                <h3 className="font-serif text-lg font-bold text-foreground mb-3">
-                  Current Status
-                </h3>
-                <ul className="space-y-2 text-sm text-muted-foreground">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-accent" />
-                    Gladstone Toll Mill fully permitted & partially equipped
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-accent" />
-                    Master Purchase Agreement secured with Ocean Partners
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-accent" />
-                    Projected $18M annual revenue upon commissioning
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-accent" />
-                    Year 2 projections: ~$36M revenue, ~$17M net profit
-                  </li>
-                </ul>
-              </div>
             </motion.div>
 
-            {/* Available Documentation */}
+            {/* Document Download Area */}
             <motion.div
               initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}

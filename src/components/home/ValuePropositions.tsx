@@ -1,32 +1,26 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { DollarSign, ShieldCheck, FileCheck, Layers } from "lucide-react";
+import { TrendingUp, Beaker, DollarSign } from "lucide-react";
 
 const propositions = [
   {
+    icon: TrendingUp,
+    title: "Gold Prices + Regulatory Shift",
+    description: "Gold trading at historic highs combined with favorable regulatory environment creates unprecedented opportunity for clean mining investments.",
+    accentColor: "text-accent",
+  },
+  {
+    icon: Beaker,
+    title: "20 Years R&D",
+    description: "EPA validated, zero-toxicity technology developed over two decades. Proprietary gravity-based separation that eliminates tailings ponds.",
+    accentColor: "text-forest",
+  },
+  {
     icon: DollarSign,
-    title: "Near-Term Cash Flow",
-    description: "The Gladstone Toll Mill is fully permitted (first of its kind in Colorado in 20 years) with a projected path to $18M annual revenue upon commissioning.",
+    title: "Proven Revenue",
+    description: "$200M under contract with secured offtake agreements. Master Purchase Agreement with Ocean Partners ensures 100% of production is sold.",
     accentColor: "text-accent",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Proprietary Clean Tech",
-    description: "Zero-liquid-discharge (ZLD) technologies that eliminate tailings ponds and recover gold often lost by conventional milling with environmentally safe methodology.",
-    accentColor: "text-forest",
-  },
-  {
-    icon: FileCheck,
-    title: "Secured Offtake Agreement",
-    description: "Master Purchase Agreement in place with Ocean Partners, a global leader in metal trading, ensuring 100% of concentrate production is sold at market rates.",
-    accentColor: "text-accent",
-  },
-  {
-    icon: Layers,
-    title: "Diversified Verticals",
-    description: "Portfolio includes hard rock mining, surface tailings reclamation, and urban mining (e-waste) division, hedging against geological risk.",
-    accentColor: "text-forest",
   },
 ];
 
@@ -54,24 +48,24 @@ export function ValuePropositions() {
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid md:grid-cols-3 gap-6">
           {propositions.map((prop, index) => (
             <motion.div
               key={prop.title}
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.2 + index * 0.1 }}
-              className="card-hover group bg-card rounded-xl p-6 border border-border"
+              className="card-hover group bg-card rounded-xl p-8 border border-border"
             >
-              <div className={`w-12 h-12 rounded-xl bg-primary/5 flex items-center justify-center mb-5 group-hover:bg-primary/10 transition-colors`}>
-                <prop.icon className={`w-6 h-6 ${prop.accentColor}`} />
+              <div className={`w-14 h-14 rounded-xl bg-primary/5 flex items-center justify-center mb-6 group-hover:bg-primary/10 transition-colors`}>
+                <prop.icon className={`w-7 h-7 ${prop.accentColor}`} />
               </div>
               
-              <h3 className="font-serif text-lg font-bold text-foreground mb-3">
+              <h3 className="font-serif text-xl font-bold text-foreground mb-4">
                 {prop.title}
               </h3>
               
-              <p className="text-sm text-muted-foreground leading-relaxed">
+              <p className="text-muted-foreground leading-relaxed">
                 {prop.description}
               </p>
             </motion.div>

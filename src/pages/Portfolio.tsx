@@ -6,79 +6,84 @@ import {
   MapPin, 
   CheckCircle2, 
   Factory, 
-  Mountain, 
+  Recycle, 
   Cpu, 
   Building,
-  ArrowRight
+  ArrowRight,
+  DollarSign
 } from "lucide-react";
 
 const portfolioStats = [
-  { label: "Year 2 Revenue", value: "~$36M" },
-  { label: "Year 2 Net Profit", value: "~$17M" },
-  { label: "Active Projects", value: "4+" },
-  { label: "First Permitted Mill", value: "20+ Years" },
+  { label: "Total Capital", value: "$14–16M" },
+  { label: "Active Projects", value: "4" },
+  { label: "Staged Deployment", value: "Yes" },
+  { label: "First Mill in 20+ Years", value: "Permitted" },
 ];
 
 const portfolioCompanies = [
   {
-    name: "Gladstone Toll Mill",
+    name: "MineTeck LLC",
     icon: Factory,
     location: "Colorado",
-    focus: "Precious Metals Processing",
+    focus: "Toll Mill Operations",
     status: "Fully Permitted",
-    description: "The Gladstone Toll Mill is fully permitted (the first of its kind in Colorado in 20 years) and partially equipped, with a projected path to $18M annual revenue upon commissioning later this year.",
-    highlights: [
+    description: "The Gladstone Toll Mill is fully permitted (the first of its kind in Colorado in 20 years) and partially equipped, with a projected path to $18M annual revenue upon commissioning.",
+    keyAssets: [
       "First permitted toll mill in Colorado in 20+ years",
-      "Projected $18M annual revenue",
       "Partially equipped and ready for commissioning",
       "Master Purchase Agreement with Ocean Partners",
+      "Large underground assets for future development",
     ],
-    capitalRequired: "Commissioning Capital",
+    capitalNeeded: "$8-10M",
+    capitalUse: "Commissioning & Equipment",
   },
   {
-    name: "Reclamation Projects",
-    icon: Mountain,
-    location: "Colorado",
-    focus: "Tailings & Surface Recovery",
-    status: "Fully Permitted",
-    description: "Large quantity of above-ground material reserves for feedstock from historical tailings and dump piles. Fully permitted reclamation project – first of its kind.",
-    highlights: [
-      "Fully permitted reclamation project",
-      "Above-ground material reserves",
-      "Historical tailings ready for processing",
-      "Reduced exploration risk",
+    name: "Urban Mining LLC",
+    icon: Recycle,
+    location: "USA",
+    focus: "E-Waste Recovery",
+    status: "Active",
+    description: "Proprietary e-waste processing technology extracting precious metals from electronic waste streams. Urban sourcing model reduces feedstock costs and environmental impact.",
+    keyAssets: [
+      "Proprietary e-waste processing technology",
+      "Urban sourcing partnerships established",
+      "Precious metals recovery from electronics",
+      "Hedging against geological risk",
     ],
-    capitalRequired: "Processing Capital",
+    capitalNeeded: "$2-3M",
+    capitalUse: "Scaling Operations",
   },
   {
-    name: "Mobile Research Unit (MRU)",
+    name: "RAD™ Systems",
     icon: Cpu,
     location: "USA",
     focus: "Zero-Waste Technology",
     status: "Deployed",
-    description: "Proprietary mobile, zero-liquid-discharge (ZLD) technology that eliminates tailings ponds and recovers gold often lost by conventional milling with environmentally safe methodology.",
-    highlights: [
+    description: "Mobile Research Unit with zero-liquid-discharge (ZLD) technology that eliminates tailings ponds and recovers gold often lost by conventional milling with environmentally safe methodology.",
+    keyAssets: [
       "Zero liquid discharge technology",
-      "Gravity-based separation",
+      "Gravity-based separation systems",
       "Chemical-free processing",
       "Fast-tracks permitting in sensitive areas",
     ],
-    capitalRequired: "Expansion Capital",
+    capitalNeeded: "$2-3M",
+    capitalUse: "Expansion & Deployment",
   },
   {
-    name: "Real Estate Holdings",
+    name: "1027 Toll Plant",
     icon: Building,
     location: "Colorado",
-    focus: "Strategic Land Assets",
-    status: "Owned",
-    description: "Significant real estate holdings providing additional value on top of precious metals operations. Underground assets available for future development.",
-    highlights: [
-      "Strategic land positions",
-      "Value beyond precious metals",
-      "Underground assets for future",
-      "Long-term appreciation potential",
+    focus: "Processing Facility",
+    status: "Development",
+    description: "Strategic processing facility for regional feedstock from historical tailings and dump piles. Significant real estate holdings providing additional value on top of precious metals.",
+    keyAssets: [
+      "Strategic regional location",
+      "Access to historical tailings",
+      "Real estate value appreciation",
+      "Infrastructure ready for development",
     ],
-    capitalRequired: "Development Ready",
+    capitalNeeded: "$2M",
+    capitalUse: "Development & Permitting",
   },
 ];
 
@@ -95,7 +100,7 @@ const Portfolio = () => {
             className="max-w-4xl"
           >
             <span className="text-sm font-semibold tracking-wider uppercase text-accent mb-4 block">
-              MineTeck Portfolio
+              Our Investments
             </span>
             <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-primary-foreground mb-6">
               Portfolio Companies
@@ -141,8 +146,8 @@ const Portfolio = () => {
               Integrated Mining Assets
             </h2>
             <p className="text-lg text-muted-foreground">
-              The Fund aggregates a portfolio of near-production mining assets – assuring short time to revenue – 
-              along with proprietary "clean mining" technologies.
+              The Fund aggregates a portfolio of near-production mining assets with 
+              staged capital deployment for maximum efficiency.
             </p>
           </motion.div>
 
@@ -184,18 +189,25 @@ const Portfolio = () => {
                       {company.description}
                     </p>
 
-                    <div className="grid sm:grid-cols-2 gap-3">
-                      {company.highlights.map((highlight, i) => (
+                    <h4 className="font-semibold text-foreground mb-4">Key Assets</h4>
+                    <div className="grid sm:grid-cols-2 gap-3 mb-6">
+                      {company.keyAssets.map((asset, i) => (
                         <div key={i} className="flex items-start gap-2">
                           <CheckCircle2 className="w-4 h-4 text-forest mt-0.5 shrink-0" />
-                          <span className="text-sm text-foreground">{highlight}</span>
+                          <span className="text-sm text-foreground">{asset}</span>
                         </div>
                       ))}
                     </div>
 
-                    <div className="mt-6 pt-6 border-t border-border flex items-center justify-between">
+                    <div className="pt-6 border-t border-border flex flex-wrap items-center gap-6">
+                      <div className="flex items-center gap-2">
+                        <DollarSign className="w-4 h-4 text-accent" />
+                        <span className="text-sm text-muted-foreground">
+                          Capital Needed: <strong className="text-foreground">{company.capitalNeeded}</strong>
+                        </span>
+                      </div>
                       <span className="text-sm text-muted-foreground">
-                        Capital Stage: <strong className="text-foreground">{company.capitalRequired}</strong>
+                        Use: <strong className="text-foreground">{company.capitalUse}</strong>
                       </span>
                     </div>
                   </div>

@@ -7,36 +7,36 @@ import { ArrowRight, MapPin, CheckCircle } from "lucide-react";
 
 const portfolioCompanies = [
   {
-    name: "Gladstone Toll Mill",
+    name: "MineTeck LLC",
     location: "Colorado",
-    focus: "Precious Metals Processing",
+    focus: "Toll Mill Operations",
     description: "Fully permitted toll mill – first of its kind in Colorado in 20+ years. Projected $18M annual revenue.",
     status: "Permitted",
     highlights: ["First in 20+ Years", "Fully Equipped"],
   },
   {
-    name: "Reclamation Projects",
-    location: "Colorado",
-    focus: "Tailings Recovery",
-    description: "Large quantity of above-ground material reserves with historical tailings and dump piles ready for processing.",
+    name: "Urban Mining LLC",
+    location: "USA",
+    focus: "E-Waste Recovery",
+    description: "Proprietary e-waste processing technology extracting precious metals from electronic waste streams.",
     status: "Active",
-    highlights: ["Above-Ground Reserves", "Low Risk"],
+    highlights: ["E-Waste Focus", "Urban Sourcing"],
   },
   {
-    name: "Mobile Research Unit",
+    name: "RAD™ Systems",
     location: "USA",
     focus: "Zero-Waste Technology",
-    description: "Proprietary zero-liquid-discharge technology that eliminates tailings ponds and recovers gold lost by conventional milling.",
+    description: "Mobile Research Unit with zero-liquid-discharge technology eliminating tailings ponds.",
     status: "Deployed",
     highlights: ["ZLD Technology", "Gravity-Based"],
   },
   {
-    name: "Real Estate Holdings",
+    name: "1027 Toll Plant",
     location: "Colorado",
-    focus: "Strategic Assets",
-    description: "Significant real estate holdings providing additional value on top of precious metals operations.",
-    status: "Owned",
-    highlights: ["Land Value", "Strategic Location"],
+    focus: "Processing Facility",
+    description: "Strategic processing facility for regional feedstock from historical tailings and dump piles.",
+    status: "Development",
+    highlights: ["Strategic Location", "High Capacity"],
   },
 ];
 
@@ -55,10 +55,10 @@ export function PortfolioPreview() {
         >
           <div>
             <span className="text-sm font-semibold tracking-wider uppercase text-accent mb-4 block">
-              MineTeck Portfolio
+              Portfolio Teasers
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground">
-              Integrated Mining Assets
+              Portfolio Companies
             </h2>
           </div>
           <Button asChild variant="outline" className="self-start md:self-auto">

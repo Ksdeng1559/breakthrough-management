@@ -119,8 +119,16 @@ export function Footer() {
           </div>
         </div>
 
+        {/* Compliance Disclaimer */}
+        <div className="mt-12 pt-8 border-t border-white/10">
+          <p className="text-xs text-primary-foreground/50 text-center mb-6 max-w-4xl mx-auto">
+            This website is for informational purposes only and does not constitute an offer to sell securities. 
+            Investment opportunities are available only to accredited investors and are subject to offering documents.
+          </p>
+        </div>
+
         {/* Bottom Bar */}
-        <div className="mt-12 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-sm text-primary-foreground/50">
             © {new Date().getFullYear()} Breakthrough Management, LLC. All rights reserved.
           </p>

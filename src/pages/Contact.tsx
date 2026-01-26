@@ -12,7 +12,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Phone, Mail, MapPin, Linkedin } from "lucide-react";
+import { Phone, Mail, MapPin, Linkedin, Building } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -33,6 +33,7 @@ const Contact = () => {
 
   return (
     <Layout>
+      {/* Hero Section */}
       <section className="pt-32 pb-20 bg-primary">
         <div className="section-container">
           <motion.div
@@ -48,16 +49,17 @@ const Contact = () => {
               Let's Start a Conversation
             </h1>
             <p className="text-xl text-primary-foreground/80">
-              Reach out to discuss investment opportunities.
+              Reach out to discuss investment opportunities in Gold Fund I.
             </p>
           </motion.div>
         </div>
       </section>
       
+      {/* Contact Form Section */}
       <section className="py-20 bg-background">
         <div className="section-container">
           <div className="grid lg:grid-cols-3 gap-12">
-            {/* Contact Info */}
+            {/* Contact Info - Left Column */}
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
@@ -89,10 +91,6 @@ const Contact = () => {
                     <Mail className="w-5 h-5 text-accent" />
                     <span>andrew@breakthroughmanagementllc.com</span>
                   </a>
-                  <div className="flex items-start gap-3 text-muted-foreground">
-                    <MapPin className="w-5 h-5 text-accent shrink-0 mt-0.5" />
-                    <span>Yakima, Washington</span>
-                  </div>
                 </div>
                 
                 <div className="pt-4">
@@ -108,18 +106,31 @@ const Contact = () => {
                 </div>
               </div>
               
+              {/* Office Info */}
               <div className="mt-10 p-6 bg-secondary/50 rounded-xl">
-                <h3 className="font-serif text-lg font-semibold text-foreground mb-3">
-                  Office & Operations
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  Breakthrough Management operates with a virtual model. Our management team 
-                  works from Yakima, WA headquarters and on-site with portfolio companies.
-                </p>
+                <div className="flex items-start gap-3 mb-4">
+                  <Building className="w-5 h-5 text-accent mt-1" />
+                  <div>
+                    <h3 className="font-serif text-lg font-semibold text-foreground mb-1">
+                      Yakima, WA Office
+                    </h3>
+                    <p className="text-sm text-muted-foreground">
+                      Headquarters & Management
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <MapPin className="w-5 h-5 text-accent mt-1" />
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    Breakthrough Management operates with a distributed model. 
+                    Our management team works from Yakima, WA headquarters and 
+                    on-site with portfolio companies in Colorado.
+                  </p>
+                </div>
               </div>
             </motion.div>
             
-            {/* Contact Form */}
+            {/* Contact Form - Right Column */}
             <motion.div
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}

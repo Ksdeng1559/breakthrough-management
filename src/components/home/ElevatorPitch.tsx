@@ -9,14 +9,6 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { CheckCircle2 } from "lucide-react";
-
-const keyPoints = [
-  "Fully permitted Toll Mill – first of its kind in Colorado in 20+ years",
-  "Fully permitted Reclamation Project – pioneering environmental restoration",
-  "Large quantity of above-ground material reserves for feedstock",
-  "Significant real estate holdings – value on top of precious metals",
-];
 
 const thesisDetails = [
   {
@@ -34,6 +26,11 @@ const thesisDetails = [
     title: "Strategic Edge",
     content: "The 'Zero Waste' designation fast-tracks permitting, allowing operations in sensitive areas (e.g., waterways) where competitors are banned. By utilizing proprietary gravity-based and chemical-free processing technologies, we unlock trapped mineral value while permanently remediating toxic sites.",
   },
+  {
+    id: "returns",
+    title: "Investment Returns",
+    content: "Target 10% annual return with equity participation. Return of capital expected in under 5 years. Year 2 projections show approximately $36M revenue and $17M net profit (EBITDA approximation).",
+  },
 ];
 
 export function ElevatorPitch() {
@@ -44,46 +41,52 @@ export function ElevatorPitch() {
     <section className="py-20 lg:py-28 bg-secondary/30">
       <div ref={ref} className="section-container">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-          {/* Left Column - Main Pitch */}
+          {/* Left Column - Elevator Pitch */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.6 }}
           >
             <span className="text-sm font-semibold tracking-wider uppercase text-accent mb-4 block">
-              MineTeck Portfolio
+              Elevator Pitch
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-6 leading-tight">
               Recovery Over Discovery.{" "}
               <span className="text-accent">Reduced Risk.</span>
             </h2>
             <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-              By focusing on recovery rather than discovery, and leveraging technologies that solve 
-              the regulatory bottlenecks of the past, the Fund is positioned to generate immediate 
-              cash flow while restoring the environment.
+              The industry's "dig-and-dump" model is obsolete. We turn environmental liabilities 
+              into high-margin assets through proprietary clean mining technology. By focusing on 
+              recovery rather than discovery, and leveraging technologies that solve regulatory 
+              bottlenecks, the Fund generates immediate cash flow while restoring the environment.
             </p>
 
-            <ul className="space-y-4 mb-8">
-              {keyPoints.map((point, index) => (
-                <motion.li
-                  key={index}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={isInView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ duration: 0.4, delay: 0.3 + index * 0.1 }}
-                  className="flex items-start gap-3"
-                >
-                  <CheckCircle2 className="w-5 h-5 text-forest mt-0.5 shrink-0" />
-                  <span className="text-foreground font-medium">{point}</span>
-                </motion.li>
-              ))}
-            </ul>
+            <div className="p-6 bg-accent/10 rounded-xl border border-accent/20 mb-8">
+              <h3 className="font-serif text-lg font-bold text-foreground mb-4">
+                Investment Highlights
+              </h3>
+              <div className="grid grid-cols-3 gap-4 text-center">
+                <div>
+                  <p className="font-serif text-2xl font-bold text-accent">10%</p>
+                  <p className="text-xs text-muted-foreground">Annual Return</p>
+                </div>
+                <div>
+                  <p className="font-serif text-2xl font-bold text-forest">+Equity</p>
+                  <p className="text-xs text-muted-foreground">Participation</p>
+                </div>
+                <div>
+                  <p className="font-serif text-2xl font-bold text-accent">&lt;5yr</p>
+                  <p className="text-xs text-muted-foreground">ROC Target</p>
+                </div>
+              </div>
+            </div>
 
             <Button asChild variant="gold" size="lg">
               <Link to="/gold-fund-i">Explore Gold Fund I</Link>
             </Button>
           </motion.div>
 
-          {/* Right Column - Expandable Thesis */}
+          {/* Right Column - Investment Thesis Accordion */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}

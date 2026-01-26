@@ -15,7 +15,7 @@ export function HeroSection() {
       <div className="absolute inset-0">
         <img
           src={heroImage}
-          alt="Modern mining facility in Colorado mountains"
+          alt="Colorado mining site with clean-tech facility"
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 hero-overlay" />
@@ -34,13 +34,12 @@ export function HeroSection() {
           </span>
           
           <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6">
-            Turning Environmental Liability
-            <span className="block text-accent">Into Asset Value.</span>
+            Mining Without Waste.
+            <span className="block text-accent">Investing Without Compromise.</span>
           </h1>
           
           <p className="text-lg sm:text-xl md:text-2xl text-white/80 max-w-3xl mx-auto mb-10 leading-relaxed">
-            Breakthrough Management Gold Fund I — A unique investment at the intersection of 
-            high-margin precious metals production and environmental remediation.
+            Turning mining waste into high-margin, clean assets.
           </p>
           
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
