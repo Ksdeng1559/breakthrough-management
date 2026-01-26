@@ -3,36 +3,40 @@ import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight, MapPin, CheckCircle } from "lucide-react";
 
 const portfolioCompanies = [
   {
-    name: "MineTeck LLC",
+    name: "Gladstone Toll Mill",
     location: "Colorado",
-    focus: "Clean-Mining Technology",
-    description: "Zero-discharge mobile research unit and toll mill operations",
-    status: "Operating",
+    focus: "Precious Metals Processing",
+    description: "Fully permitted toll mill – first of its kind in Colorado in 20+ years. Projected $18M annual revenue.",
+    status: "Permitted",
+    highlights: ["First in 20+ Years", "Fully Equipped"],
   },
   {
-    name: "Urban Mining LLC",
+    name: "Reclamation Projects",
+    location: "Colorado",
+    focus: "Tailings Recovery",
+    description: "Large quantity of above-ground material reserves with historical tailings and dump piles ready for processing.",
+    status: "Active",
+    highlights: ["Above-Ground Reserves", "Low Risk"],
+  },
+  {
+    name: "Mobile Research Unit",
     location: "USA",
-    focus: "E-Waste Recovery",
-    description: "Precious metals recovery from electronic waste with 86%+ yield",
-    status: "Stage 2 Ready",
+    focus: "Zero-Waste Technology",
+    description: "Proprietary zero-liquid-discharge technology that eliminates tailings ponds and recovers gold lost by conventional milling.",
+    status: "Deployed",
+    highlights: ["ZLD Technology", "Gravity-Based"],
   },
   {
-    name: "RAD™ Systems",
-    location: "USA",
-    focus: "AI Mineral Intelligence",
-    description: "Data-driven exploration cutting project timelines by 6-12 months",
-    status: "Development",
-  },
-  {
-    name: "1027 Toll Plant",
-    location: "Mexico / USA",
-    focus: "High-Recovery Milling",
-    description: "MX-70 Process delivering 200-1,000% improvement over conventional methods",
-    status: "Seeking Capital",
+    name: "Real Estate Holdings",
+    location: "Colorado",
+    focus: "Strategic Assets",
+    description: "Significant real estate holdings providing additional value on top of precious metals operations.",
+    status: "Owned",
+    highlights: ["Land Value", "Strategic Location"],
   },
 ];
 
@@ -51,15 +55,15 @@ export function PortfolioPreview() {
         >
           <div>
             <span className="text-sm font-semibold tracking-wider uppercase text-accent mb-4 block">
-              Portfolio Companies
+              MineTeck Portfolio
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground">
-              Transforming the Mining Industry
+              Integrated Mining Assets
             </h2>
           </div>
           <Button asChild variant="outline" className="self-start md:self-auto">
             <Link to="/portfolio" className="flex items-center gap-2">
-              View All Companies
+              View Full Portfolio
               <ArrowRight className="w-4 h-4" />
             </Link>
           </Button>
@@ -75,7 +79,7 @@ export function PortfolioPreview() {
               className="card-hover group bg-card rounded-xl overflow-hidden border border-border"
             >
               {/* Card Header with gradient */}
-              <div className="h-24 bg-gradient-to-br from-primary to-navy-light relative overflow-hidden">
+              <div className="h-28 bg-gradient-to-br from-primary to-navy-light relative overflow-hidden">
                 <div className="absolute inset-0 opacity-20">
                   <div 
                     className="w-full h-full"
@@ -84,19 +88,18 @@ export function PortfolioPreview() {
                     }}
                   />
                 </div>
-                <div className="absolute bottom-4 left-6">
+                <div className="absolute bottom-4 left-6 right-6 flex items-center justify-between">
                   <span className="inline-block px-3 py-1 text-xs font-semibold bg-accent text-accent-foreground rounded-full">
                     {company.status}
                   </span>
+                  <div className="flex items-center gap-1 text-xs text-white/70">
+                    <MapPin className="w-3 h-3" />
+                    <span>{company.location}</span>
+                  </div>
                 </div>
               </div>
               
               <div className="p-6">
-                <div className="flex items-center gap-2 text-xs text-muted-foreground mb-2">
-                  <MapPin className="w-3 h-3" />
-                  <span>{company.location}</span>
-                </div>
-                
                 <h3 className="font-serif text-lg font-bold text-foreground mb-1 group-hover:text-accent transition-colors">
                   {company.name}
                 </h3>
@@ -105,9 +108,21 @@ export function PortfolioPreview() {
                   {company.focus}
                 </p>
                 
-                <p className="text-sm text-muted-foreground line-clamp-2">
+                <p className="text-sm text-muted-foreground mb-4 line-clamp-3">
                   {company.description}
                 </p>
+
+                <div className="flex flex-wrap gap-2">
+                  {company.highlights.map((highlight) => (
+                    <span 
+                      key={highlight}
+                      className="inline-flex items-center gap-1 px-2 py-1 text-xs bg-secondary rounded-md text-muted-foreground"
+                    >
+                      <CheckCircle className="w-3 h-3 text-forest" />
+                      {highlight}
+                    </span>
+                  ))}
+                </div>
               </div>
             </motion.div>
           ))}
