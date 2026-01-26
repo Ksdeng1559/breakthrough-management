@@ -11,7 +11,8 @@ import {
   ShieldCheck, 
   Factory, 
   Leaf,
-  ArrowRight
+  ArrowRight,
+  Calendar
 } from "lucide-react";
 import {
   Accordion,
@@ -20,52 +21,64 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
-const investmentHighlights = [
+const statCards = [
   {
     icon: TrendingUp,
-    title: "Near-Term Cash Flow",
-    description: "The Gladstone Toll Mill is fully permitted (the first of its kind in Colorado in 20 years) and partially equipped, with a projected path to $18M annual revenue upon commissioning.",
+    title: "Gold Prices",
+    description: "Trading at historic highs with continued upward momentum",
   },
   {
     icon: ShieldCheck,
-    title: "Proprietary Clean Tech",
-    description: "Through MineTeck the Fund controls mobile, zero-liquid-discharge (ZLD) technologies that eliminate tailings ponds and recover gold often lost by conventional milling.",
+    title: "Regulation",
+    description: "Favorable regulatory shift enabling clean mining operations",
   },
   {
     icon: Factory,
-    title: "Secured Offtake",
-    description: "A Master Purchase Agreement is in place with Ocean Partners, a global leader in metal trading, ensuring 100% of concentrate production is sold at market rates.",
+    title: "Tech",
+    description: "20 years R&D, EPA validated, zero-toxicity proven",
   },
   {
     icon: Leaf,
-    title: "Diversified Verticals",
-    description: "The portfolio includes hard rock mining, surface tailings reclamation, and an urban mining (e-waste) division, hedging against geological risk.",
+    title: "Revenue",
+    description: "$200M materials under contract, secured offtake",
   },
 ];
 
-const portfolioHighlights = [
-  "A Fully Permitted Toll Mill – First of Its Kind",
-  "A Fully Permitted Reclamation Project – First of Its Kind",
-  "Large Quantity of Above-Ground Material Reserves for Feedstock",
-  "Large Number of Underground Assets for Future Development",
-  "Significant Real Estate Holdings – Value on top of Precious Metals",
+const expandables = [
+  {
+    id: "tech",
+    title: "Technology",
+    content: "The Fund's portfolio companies deploy Mobile Research Units (MRU) with Zero Waste, Zero Toxicity, Zero Liquid Discharge methodology. Gravity-based separation and proprietary technologies recover gold without hurting the environment. Processes remove toxins and create clean silica sand byproduct usable in construction.",
+  },
+  {
+    id: "resource",
+    title: "Resource Base",
+    content: "Unlike traditional junior miners focused on high-risk exploration, the Fund focuses on proven, brownfield sites with historical tailings and dump piles. Large quantity of above-ground material reserves for feedstock, plus significant underground assets for future development.",
+  },
+  {
+    id: "track-record",
+    title: "Track Record",
+    content: "The Gladstone Toll Mill is fully permitted (first of its kind in Colorado in 20 years) and partially equipped. Master Purchase Agreement in place with Ocean Partners, a global leader in metal trading, ensuring 100% of concentrate production is sold at market rates.",
+  },
+  {
+    id: "terms",
+    title: "Financial Terms",
+    content: "Target 10% annual return with equity participation. Return of capital expected in under 5 years. Year 2 projections: approximately $36M revenue and $17M net profit (EBITDA approximation).",
+  },
 ];
 
-const technologyAdvantages = [
+const whyNowTimeline = [
   {
-    id: "methodology",
-    title: "Methodology",
-    content: "Gravity-based separation and proprietary technologies to recover gold without hurting the environment. The Mobile Research Unit (MRU) enables zero waste, zero toxicity, and zero liquid discharge processing.",
+    event: "Gold Highs",
+    description: "Precious metals trading at historic price levels",
   },
   {
-    id: "environmental",
-    title: "Environmental Impact",
-    content: "Processes remove toxins and create a clean silica sand byproduct usable in construction, eliminating toxic tailings liability. This transforms environmental liabilities into valuable assets.",
+    event: "Admin Change",
+    description: "Favorable regulatory environment for clean mining",
   },
   {
-    id: "strategic",
-    title: "Strategic Edge",
-    content: "The 'Zero Waste' designation fast-tracks permitting, allowing operations in sensitive areas (e.g., waterways) where competitors are banned. This resolves the 'Permitting Barrier' that strands billions in assets across North America.",
+    event: "Tech Verified",
+    description: "20 years R&D completed, EPA validation secured",
   },
 ];
 
@@ -87,23 +100,19 @@ const GoldFundI = () => {
             <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-primary-foreground mb-6">
               Breakthrough Management Gold Fund I
             </h1>
-            <p className="text-xl text-primary-foreground/80 mb-4">
-              MineTeck Executive Summary & Investment Overview
-            </p>
-            <p className="text-lg text-primary-foreground/70 mb-8 max-w-3xl">
-              A unique investment vehicle positioned at the intersection of high-margin precious metals 
-              production and environmental remediation.
+            <p className="text-xl text-primary-foreground/80 mb-8">
+              A new era of clean mining investment.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Button asChild variant="gold" size="lg">
                 <Link to="/contact" className="flex items-center gap-2">
                   <FileText className="w-5 h-5" />
-                  Request Investment Documents
+                  Request Investment Docs
                 </Link>
               </Button>
               <Button asChild variant="outline-light" size="lg">
                 <a href="tel:509-902-4623" className="flex items-center gap-2">
-                  <Phone className="w-5 h-5" />
+                  <Calendar className="w-5 h-5" />
                   Schedule a Call
                 </a>
               </Button>
@@ -112,82 +121,26 @@ const GoldFundI = () => {
         </div>
       </section>
 
-      {/* The Opportunity */}
-      <section className="py-20 bg-background">
+      {/* 4 Stat Cards */}
+      <section className="py-16 bg-secondary/30">
         <div className="section-container">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="max-w-4xl mx-auto text-center mb-16"
-          >
-            <span className="text-sm font-semibold tracking-wider uppercase text-accent mb-4 block">
-              Section 1
-            </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-foreground mb-6">
-              The Opportunity: Turning Environmental Liability into Asset Value
-            </h2>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              The Fund aggregates a portfolio of near-production mining assets – assuring short time to revenue – 
-              along with proprietary "clean mining" technologies, and strategic e-waste recovery operations.
-            </p>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="bg-secondary/30 rounded-2xl p-8 max-w-4xl mx-auto"
-          >
-            <p className="text-muted-foreground leading-relaxed">
-              Unlike traditional junior miners focused solely on high-risk exploration, the Fund focuses on 
-              <strong className="text-foreground"> proven, brownfield sites</strong> – reducing risk - with historical 
-              tailings and dump piles. By utilizing proprietary gravity-based and chemical-free processing technologies, 
-              we unlock trapped mineral value while permanently remediating toxic sites—resolving the 
-              <strong className="text-foreground"> "Permitting Barrier"</strong> that strands billions in assets across North America.
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Investment Highlights */}
-      <section className="py-20 bg-secondary/20">
-        <div className="section-container">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-16"
-          >
-            <span className="text-sm font-semibold tracking-wider uppercase text-accent mb-4 block">
-              Section 2
-            </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-foreground">
-              Investment Highlights
-            </h2>
-          </motion.div>
-
-          <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-            {investmentHighlights.map((item, index) => (
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {statCards.map((card, index) => (
               <motion.div
-                key={item.title}
+                key={card.title}
                 initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="card-hover bg-card rounded-xl p-6 border border-border"
+                className="bg-card rounded-xl p-6 border border-border"
               >
                 <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-4">
-                  <item.icon className="w-6 h-6 text-accent" />
+                  <card.icon className="w-6 h-6 text-accent" />
                 </div>
-                <h3 className="font-serif text-xl font-bold text-foreground mb-3">
-                  {item.title}
+                <h3 className="font-serif text-lg font-bold text-foreground mb-2">
+                  {card.title}
                 </h3>
-                <p className="text-muted-foreground leading-relaxed">
-                  {item.description}
+                <p className="text-sm text-muted-foreground">
+                  {card.description}
                 </p>
               </motion.div>
             ))}
@@ -195,7 +148,7 @@ const GoldFundI = () => {
         </div>
       </section>
 
-      {/* Technology Advantage */}
+      {/* Expandables */}
       <section className="py-20 bg-background">
         <div className="section-container">
           <div className="grid lg:grid-cols-2 gap-12 items-start">
@@ -206,18 +159,14 @@ const GoldFundI = () => {
               transition={{ duration: 0.6 }}
             >
               <span className="text-sm font-semibold tracking-wider uppercase text-accent mb-4 block">
-                Section 3
+                Fund Details
               </span>
               <h2 className="font-serif text-3xl sm:text-4xl font-bold text-foreground mb-6">
-                The Technology Advantage: The "Zero Waste" Solution
+                Investment Overview
               </h2>
-              <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
-                The industry's "dig-and-dump" model is obsolete. The Fund's portfolio companies deploy the 
-                Mobile Research Unit (MRU) with Zero Waste, Zero Toxicity, Zero Liquid Discharge methodology.
-              </p>
 
-              <Accordion type="single" collapsible className="w-full" defaultValue="methodology">
-                {technologyAdvantages.map((item) => (
+              <Accordion type="single" collapsible className="w-full" defaultValue="tech">
+                {expandables.map((item) => (
                   <AccordionItem key={item.id} value={item.id}>
                     <AccordionTrigger className="text-left font-semibold text-foreground hover:text-accent">
                       {item.title}
@@ -230,63 +179,109 @@ const GoldFundI = () => {
               </Accordion>
             </motion.div>
 
+            {/* Highlight Box */}
             <motion.div
               initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="bg-primary rounded-2xl p-8 text-primary-foreground"
             >
-              <h3 className="font-serif text-2xl font-bold mb-6">
-                MineTeck Portfolio Highlights
-              </h3>
-              <ul className="space-y-4">
-                {portfolioHighlights.map((highlight, index) => (
-                  <li key={index} className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-accent mt-0.5 shrink-0" />
-                    <span className="text-primary-foreground/90">{highlight}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="bg-gradient-to-br from-accent via-gold to-gold-dark rounded-2xl p-8 text-accent-foreground mb-8">
+                <h3 className="font-serif text-2xl font-bold mb-6 text-center">
+                  Investment Highlights
+                </h3>
+                <div className="grid grid-cols-3 gap-4 text-center">
+                  <div>
+                    <p className="font-serif text-3xl font-bold">10%</p>
+                    <p className="text-sm opacity-80">Annual Return</p>
+                  </div>
+                  <div>
+                    <p className="font-serif text-3xl font-bold">+Equity</p>
+                    <p className="text-sm opacity-80">Participation</p>
+                  </div>
+                  <div>
+                    <p className="font-serif text-3xl font-bold">&lt;5yr</p>
+                    <p className="text-sm opacity-80">ROC Target</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-primary rounded-2xl p-8 text-primary-foreground">
+                <h3 className="font-serif text-xl font-bold mb-6">
+                  MineTeck Portfolio Highlights
+                </h3>
+                <ul className="space-y-4">
+                  {[
+                    "Fully Permitted Toll Mill – First in Colorado in 20+ Years",
+                    "Fully Permitted Reclamation Project",
+                    "Large Above-Ground Material Reserves",
+                    "Secured Offtake with Ocean Partners",
+                    "Significant Real Estate Holdings",
+                  ].map((highlight, index) => (
+                    <li key={index} className="flex items-start gap-3">
+                      <CheckCircle2 className="w-5 h-5 text-accent mt-0.5 shrink-0" />
+                      <span className="text-primary-foreground/90">{highlight}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Financial Snapshot */}
-      <section className="py-20 bg-secondary/20">
+      {/* Why Now Timeline */}
+      <section className="py-20 bg-secondary/30">
         <div className="section-container">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="max-w-3xl mx-auto text-center"
+            className="text-center mb-12"
           >
-            <span className="text-sm font-semibold tracking-wider uppercase text-accent mb-4 block">
-              Section 5
-            </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-foreground mb-12">
-              Financial Snapshot
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-foreground mb-4">
+              Why Now?
             </h2>
-
-            <div className="grid sm:grid-cols-2 gap-8">
-              <div className="bg-card rounded-2xl p-8 border border-border">
-                <p className="text-sm text-muted-foreground mb-2 uppercase tracking-wide">Year 2 Revenue</p>
-                <p className="font-serif text-5xl font-bold text-accent">~$36M</p>
-              </div>
-              <div className="bg-card rounded-2xl p-8 border border-border">
-                <p className="text-sm text-muted-foreground mb-2 uppercase tracking-wide">Year 2 Net Profit</p>
-                <p className="font-serif text-5xl font-bold text-forest">~$17M</p>
-                <p className="text-xs text-muted-foreground mt-2">(EBITDA approximation)</p>
-              </div>
-            </div>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              A unique convergence of market conditions creates an unprecedented opportunity.
+            </p>
           </motion.div>
+
+          <div className="flex flex-col md:flex-row items-center justify-center gap-8 max-w-4xl mx-auto">
+            {whyNowTimeline.map((item, index) => (
+              <motion.div
+                key={item.event}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.15 }}
+                className="flex-1 text-center"
+              >
+                <div className="relative">
+                  <div className="w-16 h-16 mx-auto rounded-full bg-accent flex items-center justify-center mb-4">
+                    <span className="font-serif text-2xl font-bold text-accent-foreground">
+                      {index + 1}
+                    </span>
+                  </div>
+                  {index < whyNowTimeline.length - 1 && (
+                    <div className="hidden md:block absolute top-8 left-[calc(50%+32px)] w-[calc(100%-32px)] h-0.5 bg-accent/30" />
+                  )}
+                </div>
+                <h3 className="font-serif text-xl font-bold text-foreground mb-2">
+                  {item.event}
+                </h3>
+                <p className="text-muted-foreground">
+                  {item.description}
+                </p>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Conclusion / CTA */}
-      <section className="py-20 bg-gradient-to-br from-accent via-gold to-gold-dark">
+      {/* CTA Section */}
+      <section className="py-20 bg-gradient-to-br from-accent/90 via-gold to-gold-dark">
         <div className="section-container">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -296,12 +291,11 @@ const GoldFundI = () => {
             className="max-w-3xl mx-auto text-center"
           >
             <h2 className="font-serif text-3xl sm:text-4xl font-bold text-accent-foreground mb-6">
-              A De-Risked Entry Into Precious Metals
+              Ready to Invest?
             </h2>
             <p className="text-lg text-accent-foreground/80 mb-10 leading-relaxed">
-              By focusing on recovery rather than discovery, and leveraging technologies that solve the 
-              regulatory bottlenecks of the past, the Fund is positioned to generate immediate cash flow 
-              while restoring the environment.
+              Connect with Andrew Ferguson, CEO, to discuss how Gold Fund I 
+              aligns with your investment goals and request detailed documentation.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
@@ -324,10 +318,6 @@ const GoldFundI = () => {
                 </Link>
               </Button>
             </div>
-
-            <p className="text-accent-foreground/70">
-              Management team bios available to investors upon request.
-            </p>
           </motion.div>
         </div>
       </section>
