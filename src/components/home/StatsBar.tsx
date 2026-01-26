@@ -1,34 +1,34 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
-import { FlaskConical, ShieldCheck, TrendingUp, Leaf } from "lucide-react";
+import { Factory, TrendingUp, ShieldCheck, Leaf } from "lucide-react";
 
 const stats = [
   {
-    icon: FlaskConical,
-    value: 20,
-    suffix: "+",
-    label: "Years R&D",
+    icon: TrendingUp,
+    value: 18,
+    prefix: "$",
+    suffix: "M",
+    label: "Projected Annual Revenue",
   },
   {
-    icon: TrendingUp,
-    value: 200,
-    prefix: "$",
-    suffix: "M+",
-    label: "Materials Under Contract",
+    icon: Factory,
+    value: 20,
+    suffix: "+",
+    label: "Years - First Permitted Mill",
   },
   {
     icon: ShieldCheck,
     value: 100,
     suffix: "%",
-    label: "EPA Validated",
+    label: "Offtake Secured",
   },
   {
     icon: Leaf,
     value: 0,
     suffix: "",
     displayValue: "Zero",
-    label: "Waste Technology",
+    label: "Liquid Discharge Tech",
   },
 ];
 

@@ -1,26 +1,32 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { TrendingUp, FlaskConical, BarChart3 } from "lucide-react";
+import { DollarSign, ShieldCheck, FileCheck, Layers } from "lucide-react";
 
 const propositions = [
   {
-    icon: TrendingUp,
-    title: "Record Gold Prices + Regulatory Shift",
-    description: "Unprecedented opportunity as U.S. fast-tracks mining permits for first time in decades.",
+    icon: DollarSign,
+    title: "Near-Term Cash Flow",
+    description: "The Gladstone Toll Mill is fully permitted (first of its kind in Colorado in 20 years) with a projected path to $18M annual revenue upon commissioning.",
     accentColor: "text-accent",
   },
   {
-    icon: FlaskConical,
-    title: "20 Years of R&D",
-    description: "Zero-waste, zero-toxicity technology with EPA approval and 1,000-year non-toxic certification.",
+    icon: ShieldCheck,
+    title: "Proprietary Clean Tech",
+    description: "Zero-liquid-discharge (ZLD) technologies that eliminate tailings ponds and recover gold often lost by conventional milling with environmentally safe methodology.",
     accentColor: "text-forest",
   },
   {
-    icon: BarChart3,
-    title: "Proven Revenue Generation",
-    description: "Operating systems with $200M+ materials under contract. First permitted toll mill in 20+ years.",
+    icon: FileCheck,
+    title: "Secured Offtake Agreement",
+    description: "Master Purchase Agreement in place with Ocean Partners, a global leader in metal trading, ensuring 100% of concentrate production is sold at market rates.",
     accentColor: "text-accent",
+  },
+  {
+    icon: Layers,
+    title: "Diversified Verticals",
+    description: "Portfolio includes hard rock mining, surface tailings reclamation, and urban mining (e-waste) division, hedging against geological risk.",
+    accentColor: "text-forest",
   },
 ];
 
@@ -38,34 +44,34 @@ export function ValuePropositions() {
           className="text-center max-w-3xl mx-auto mb-16"
         >
           <span className="text-sm font-semibold tracking-wider uppercase text-accent mb-4 block">
-            Why Now
+            Investment Highlights
           </span>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-6">
-            A Perfect Storm of Opportunity
+            Why Gold Fund I?
           </h2>
           <p className="text-lg text-muted-foreground">
-            Three converging forces create an unparalleled investment window in clean mining technology.
+            A de-risked entry into precious metals focused on recovery rather than discovery.
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {propositions.map((prop, index) => (
             <motion.div
               key={prop.title}
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.2 + index * 0.1 }}
-              className="card-hover group bg-card rounded-xl p-8 border border-border"
+              className="card-hover group bg-card rounded-xl p-6 border border-border"
             >
-              <div className={`w-14 h-14 rounded-xl bg-primary/5 flex items-center justify-center mb-6 group-hover:bg-primary/10 transition-colors`}>
-                <prop.icon className={`w-7 h-7 ${prop.accentColor}`} />
+              <div className={`w-12 h-12 rounded-xl bg-primary/5 flex items-center justify-center mb-5 group-hover:bg-primary/10 transition-colors`}>
+                <prop.icon className={`w-6 h-6 ${prop.accentColor}`} />
               </div>
               
-              <h3 className="font-serif text-xl font-bold text-foreground mb-4">
+              <h3 className="font-serif text-lg font-bold text-foreground mb-3">
                 {prop.title}
               </h3>
               
-              <p className="text-muted-foreground leading-relaxed">
+              <p className="text-sm text-muted-foreground leading-relaxed">
                 {prop.description}
               </p>
             </motion.div>
